@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>🚗 خداحافظ ناهید خانم پکرزاده 🚗</title>
+
+  <!-- فونت وزیر -->
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.2/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(180deg, #1a2f3f 0%, #0d1b2a 30%, #1b2838 60%, #0f1a24 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      cursor: default;
+      padding: 1rem;
+    }
+
+    /* آسمان پرستاره */
+    .stars-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.3; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* گلبرگ‌های شناور */
+    .petals-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .floating-petal {
+      position: absolute;
+      top: -10%;
+      opacity: 0.6;
+      animation: gentleFall linear infinite;
+      font-size: 1.6rem;
+      filter: drop-shadow(0 0 8px rgba(255, 200, 100, 0.6));
+      user-select: none;
+    }
+
+    @keyframes gentleFall {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.7);
+        opacity: 0.7;
+      }
+      50% {
+        transform: translateY(50vh) rotate(180deg) scale(1);
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg) scale(0.3);
+        opacity: 0;
+      }
+    }
+
+    /* ظرف اصلی */
+    .container {
+      width: 100%;
+      max-width: 650px;
+      position: relative;
+      z-index: 20;
+      margin: 1rem auto;
+    }
+
+    /* جاده */
+    .road {
+      position: absolute;
+      bottom: -20px;
+      left: 10%;
+      width: 80%;
+      height: 8px;
+      background: linear-gradient(90deg, #333, #555, #333);
+      border-radius: 10px;
+      z-index: 5;
+      box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    }
+
+    .road-dash {
+      position: absolute;
+      top: 2px;
+      width: 100%;
+      height: 3px;
+      background: repeating-linear-gradient(90deg, #ffd966 0px, #ffd966 20px, transparent 20px, transparent 40px);
+      border-radius: 5px;
+    }
+
+    /* پژو پارس */
+    .car-container {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      cursor: pointer;
+      z-index: 25;
+      transition: transform 0.3s ease;
+    }
+
+    .car-container:hover {
+      transform: scale(1.03);
+    }
+
+    .car-container:hover .click-hint-car {
+      opacity: 1;
+    }
+
+    .click-hint-car {
+      position: absolute;
+      top: -40px;
+      width: 100%;
+      text-align: center;
+      color: #ffd966;
+      font-size: 1rem;
+      font-weight: bold;
+      font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+      animation: pulse 2s infinite;
+      z-index: 40;
+      opacity: 0.8;
+      text-shadow: 0 0 15px black;
+      pointer-events: none;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.6; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-5px); }
+      100% { opacity: 0.6; transform: translateY(0); }
+    }
+
+    /* بدنه ماشین */
+    .car-body {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 420px;
+      height: 140px;
+      background: linear-gradient(180deg, #f0f0f0 0%, #dcdcdc 30%, #c0c0c0 70%, #a8a8a8 100%);
+      border-radius: 30px 30px 50px 50px;
+      box-shadow: 
+        0 15px 40px rgba(0,0,0,0.6),
+        inset 0 5px 15px rgba(255,255,255,0.4),
+        inset 0 -5px 10px rgba(0,0,0,0.3);
+      z-index: 10;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    /* سقف کابین */
+    .car-roof {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 90px;
+      background: linear-gradient(180deg, #e8e8e8, #c8c8c8);
+      border-radius: 60px 60px 20px 20px;
+      z-index: 12;
+      box-shadow: inset 0 8px 15px rgba(255,255,255,0.5);
+    }
+
+    /* پنجره‌ها */
+    .window-front {
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130px;
+      height: 55px;
+      background: linear-gradient(135deg, #1a3a4a, #0d2a3a);
+      border-radius: 40px 40px 10px 10px;
+      z-index: 14;
+      border: 2px solid rgba(255,255,255,0.4);
+      box-shadow: inset 0 0 20px rgba(100,200,255,0.3);
+    }
+
+    .window-rear {
+      position: absolute;
+      top: 25px;
+      right: 70px;
+      width: 55px;
+      height: 50px;
+      background: linear-gradient(135deg, #1a3a4a, #0d2a3a);
+      border-radius: 15px 30px 10px 15px;
+      z-index: 13;
+      border: 2px solid rgba(255,255,255,0.4);
+      box-shadow: inset 0 0 15px rgba(100,200,255,0.2);
+    }
+
+    /* چراغ‌های جلو */
+    .headlight-left {
+      position: absolute;
+      bottom: 80px;
+      left: 20px;
+      width: 35px;
+      height: 25px;
+      background: linear-gradient(180deg, #fffde0, #ffd54f);
+      border-radius: 10px 20px 5px 10px;
+      z-index: 15;
+      box-shadow: 0 0 30px rgba(255, 220, 100, 0.9);
+    }
+
+    .headlight-right {
+      position: absolute;
+      bottom: 80px;
+      right: 20px;
+      width: 35px;
+      height: 25px;
+      background: linear-gradient(180deg, #fffde0, #ffd54f);
+      border-radius: 20px 10px 10px 5px;
+      z-index: 15;
+      box-shadow: 0 0 30px rgba(255, 220, 100, 0.9);
+    }
+
+    /* چراغ عقب */
+    .taillight-left {
+      position: absolute;
+      bottom: 75px;
+      left: 22px;
+      width: 15px;
+      height: 20px;
+      background: #d32f2f;
+      border-radius: 5px;
+      z-index: 15;
+      box-shadow: 0 0 15px rgba(255, 50, 50, 0.7);
+      opacity: 0.8;
+    }
+
+    .taillight-right {
+      position: absolute;
+      bottom: 75px;
+      right: 22px;
+      width: 15px;
+      height: 20px;
+      background: #d32f2f;
+      border-radius: 5px;
+      z-index: 15;
+      box-shadow: 0 0 15px rgba(255, 50, 50, 0.7);
+      opacity: 0.8;
+    }
+
+    /* چرخ‌ها */
+    .wheel-left {
+      position: absolute;
+      bottom: 0px;
+      left: 70px;
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle at 40% 40%, #555, #1a1a1a);
+      border-radius: 50%;
+      z-index: 8;
+      box-shadow: 
+        inset 0 0 10px #333,
+        0 5px 15px rgba(0,0,0,0.7);
+      border: 3px solid #444;
+    }
+
+    .wheel-right {
+      position: absolute;
+      bottom: 0px;
+      right: 70px;
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle at 40% 40%, #555, #1a1a1a);
+      border-radius: 50%;
+      z-index: 8;
+      box-shadow: 
+        inset 0 0 10px #333,
+        0 5px 15px rgba(0,0,0,0.7);
+      border: 3px solid #444;
+    }
+
+    .hubcap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 25px;
+      height: 25px;
+      background: radial-gradient(circle, #ccc, #888);
+      border-radius: 50%;
+      border: 2px solid #666;
+    }
+
+    /* در راننده */
+    .door {
+      position: absolute;
+      top: 38px;
+      left: 115px;
+      width: 150px;
+      height: 95px;
+      background: linear-gradient(180deg, #e0e0e0, #c5c5c5);
+      border-radius: 10px 10px 5px 5px;
+      z-index: 18;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      box-shadow: inset 0 3px 8px rgba(255,255,255,0.3);
+      transform-origin: left center;
+      transition: transform 0.9s cubic-bezier(0.68, -0.3, 0.27, 1.3);
+    }
+
+    .door.open {
+      transform: perspective(800px) rotateY(-65deg);
+    }
+
+    .door-handle {
+      position: absolute;
+      top: 55px;
+      right: 15px;
+      width: 22px;
+      height: 7px;
+      background: #999;
+      border-radius: 10px;
+      z-index: 19;
+      box-shadow: 0 2px 3px rgba(0,0,0,0.4);
+    }
+
+    /* نامه داخل ماشین */
+    .letter-inside {
+      position: absolute;
+      top: 45px;
+      left: 140px;
+      width: 70px;
+      height: 50px;
+      background: #fffef5;
+      border: 1.5px solid #d4a373;
+      border-radius: 5px;
+      z-index: 16;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transform: rotate(-5deg);
+      transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+      opacity: 1;
+    }
+
+    .letter-inside.fall-out {
+      transform: translate(180px, 200px) rotate(25deg) scale(1.8);
+      opacity: 0;
+      z-index: 50;
+    }
+
+    /* کارت نامه بزرگ */
+    .letter-card {
+      background: linear-gradient(135deg, #fffdf5 0%, #fef5e7 50%, #fdf0dc 100%);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 40px 70px rgba(0, 0, 0, 0.7), 0 0 50px rgba(255, 200, 100, 0.5);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      width: 90%;
+      max-width: 500px;
+      min-height: 400px;
+      z-index: 60;
+      opacity: 0;
+      transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+      border: 2px solid rgba(200, 160, 100, 0.7);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .letter-card.visible {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 70;
+    }
+
+    .letter-stamp {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      width: 50px;
+      height: 55px;
+      background: #e76f51;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border: 2px dashed #c05a3d;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    }
+
+    .letter-card h1 {
+      font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+      background: linear-gradient(135deg, #6b1d2f, #a63c4a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 2.2rem;
+      margin: 0.5rem 0 1rem;
+      font-weight: 900;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(to right, #d4a373, #b5835a, #d4a373);
+      margin: 0.8rem auto 1.5rem;
+      border-radius: 10px;
+    }
+
+    .farewell-texts {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      width: 100%;
+      margin: 0.5rem 0 1.5rem;
+    }
+
+    .text-block {
+      background: rgba(255, 250, 240, 0.8);
+      border-radius: 16px;
+      padding: 1rem 1.3rem;
+      border-right: 4px solid #d4a373;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+      text-align: right;
+      min-height: 45px;
+    }
+
+    .text-label {
+      font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #b3445a;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .text-content {
+      font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+      color: #4d2e2e;
+      font-size: 1.05rem;
+      line-height: 2;
+      font-weight: 400;
+    }
+
+    .signature {
+      margin-top: 1rem;
+      color: #8b3a3a;
+      font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      border-top: 2px dashed #d4a373;
+      padding-top: 1rem;
+      display: inline-block;
+    }
+
+    .reset-btn {
+      background: rgba(255, 245, 235, 0.9);
+      border: 2px solid #b5835a;
+      color: #5e2e2e;
+      padding: 0.5rem 1.8rem;
+      border-radius: 30px;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .reset-btn:hover {
+      background: #b5835a;
+      color: white;
+      box-shadow: 0 6px 20px rgba(160, 100, 50, 0.5);
+    }
+
+    /* انفجار گل‌ها */
+    .flower-burst {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .burst-flower {
+      position: absolute;
+      font-size: 2.2rem;
+      animation: explodePop 2.2s cubic-bezier(0, 0.7, 0.3, 1) forwards;
+      filter: drop-shadow(0 0 18px rgba(255, 200, 50, 0.9));
+    }
+
+    @keyframes explodePop {
+      0% {
+        transform: translate(0, 0) scale(0.1) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    /* دود اگزوز */
+    .exhaust {
+      position: absolute;
+      bottom: 55px;
+      left: 25px;
+      z-index: 6;
+      font-size: 1.2rem;
+      opacity: 0.6;
+      animation: smoke 2s infinite;
+    }
+
+    @keyframes smoke {
+      0% { opacity: 0.5; transform: translateX(0) translateY(0); }
+      100% { opacity: 0; transform: translateX(-30px) translateY(-20px) scale(1.5); }
+    }
+
+    @media (max-width: 550px) {
+      .car-body {
+        width: 300px;
+        height: 110px;
+        border-radius: 20px 20px 35px 35px;
+      }
+      .car-roof {
+        width: 150px;
+        height: 70px;
+      }
+      .window-front {
+        width: 100px;
+        height: 45px;
+      }
+      .window-rear {
+        right: 45px;
+        width: 40px;
+        height: 40px;
+      }
+      .door {
+        left: 75px;
+        width: 115px;
+        height: 75px;
+      }
+      .door-handle {
+        top: 42px;
+        right: 10px;
+      }
+      .letter-inside {
+        left: 95px;
+        top: 35px;
+        width: 50px;
+        height: 38px;
+        font-size: 1.2rem;
+      }
+      .wheel-left {
+        left: 40px;
+        width: 55px;
+        height: 55px;
+      }
+      .wheel-right {
+        right: 40px;
+        width: 55px;
+        height: 55px;
+      }
+      .headlight-left {
+        bottom: 60px;
+        left: 10px;
+        width: 28px;
+        height: 20px;
+      }
+      .headlight-right {
+        bottom: 60px;
+        right: 10px;
+        width: 28px;
+        height: 20px;
+      }
+      .letter-card {
+        padding: 1.8rem 1.2rem;
+      }
+      .letter-card h1 {
+        font-size: 1.7rem;
+      }
+      .text-content {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ستاره‌ها -->
+  <div class="stars-layer" id="starsLayer"></div>
+
+  <!-- گلبرگ‌های شناور -->
+  <div class="petals-layer" id="petalsLayer"></div>
+
+  <!-- انفجار گل -->
+  <div class="flower-burst" id="flowerBurst"></div>
+
+  <!-- ظرف اصلی -->
+  <div class="container">
+    <!-- جاده -->
+    <div class="road">
+      <div class="road-dash"></div>
+    </div>
+
+    <!-- پژو پارس -->
+    <div class="car-container" id="carContainer">
+      <div class="click-hint-car">👆 روی در ماشین کلیک کن 🚗</div>
+      
+      <!-- بدنه -->
+      <div class="car-body">
+        <!-- سقف -->
+        <div class="car-roof"></div>
+        
+        <!-- پنجره جلو -->
+        <div class="window-front"></div>
+        
+        <!-- پنجره عقب -->
+        <div class="window-rear"></div>
+        
+        <!-- چراغ جلو -->
+        <div class="headlight-left"></div>
+        <div class="headlight-right"></div>
+        
+        <!-- چراغ عقب -->
+        <div class="taillight-left"></div>
+        <div class="taillight-right"></div>
+        
+        <!-- در راننده -->
+        <div class="door" id="carDoor">
+          <div class="door-handle"></div>
+        </div>
+        
+        <!-- نامه داخل ماشین -->
+        <div class="letter-inside" id="letterInside">💌</div>
+      </div>
+      
+      <!-- چرخ‌ها -->
+      <div class="wheel-left">
+        <div class="hubcap"></div>
+      </div>
+      <div class="wheel-right">
+        <div class="hubcap"></div>
+      </div>
+      
+      <!-- دود اگزوز -->
+      <div class="exhaust">💨</div>
+    </div>
+
+    <!-- کارت نامه بزرگ -->
+    <div class="letter-card" id="letterCard">
+      <div class="letter-stamp">📮</div>
+      <h1>🚗 خداحافظ<br>ناهید خانم پکرزاده</h1>
+      <div class="divider"></div>
+      
+      <div class="farewell-texts">
+        <div class="text-block">
+          <div class="text-label">🕊️ پیام اول</div>
+          <div class="text-content" id="typedText1"></div>
+        </div>
+        
+        <div class="text-block">
+          <div class="text-label">🌹 پیام دوم</div>
+          <div class="text-content" id="typedText2"></div>
+        </div>
+        
+        <div class="text-block">
+          <div class="text-label">🍂 پیام سوم</div>
+          <div class="text-content" id="typedText3"></div>
+        </div>
+      </div>
+      
+      <div class="signature">🍂 خدانگهدار شما 🍂</div>
+      <button class="reset-btn" id="resetButton">🚗 دوباره سوار شو</button>
+    </div>
+  </div>
+
+  <script>
+    // ---------- ستاره‌های پس‌زمینه ----------
+    const starsLayer = document.getElementById('starsLayer');
+    for (let i = 0; i < 80; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.width = (Math.random() * 3 + 1) + 'px';
+      star.style.height = star.style.width;
+      star.style.animationDelay = Math.random() * 3 + 's';
+      star.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+      starsLayer.appendChild(star);
+    }
+
+    // ---------- گلبرگ‌های شناور ----------
+    const petalsContainer = document.getElementById('petalsLayer');
+    const petalEmojis = ['🌸', '🌷', '🌺', '🌹', '🥀', '💮', '🏵️', '🌼', '🍂', '🍃', '🕊️', '✨'];
+
+    function createFloatingPetal() {
+      const petal = document.createElement('div');
+      petal.classList.add('floating-petal');
+      petal.innerHTML = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+      petal.style.left = Math.random() * 100 + '%';
+      petal.style.animationDuration = Math.random() * 10 + 8 + 's';
+      petal.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+      petal.style.animationDelay = Math.random() * 5 + 's';
+      petalsContainer.appendChild(petal);
+      setTimeout(() => { if (petal && petal.parentNode) petal.remove(); }, 15000);
+    }
+    setInterval(createFloatingPetal, 500);
+    for (let i = 0; i < 12; i++) setTimeout(createFloatingPetal, i * 300);
+
+    // ---------- انفجار گل‌ها ----------
+    const burstContainer = document.getElementById('flowerBurst');
+    const burstEmojis = ['🌸', '🌷', '🌺', '🌹', '💮', '🏵️', '🌼', '💐', '🌻', '🪷', '🍃', '🕊️', '✨', '💖', '🤍', '💝', '🥀'];
+
+    function triggerFlowerBurst(centerX, centerY) {
+      for (let i = 0; i < 50; i++) {
+        const flower = document.createElement('div');
+        flower.classList.add('burst-flower');
+        flower.innerHTML = burstEmojis[Math.floor(Math.random() * burstEmojis.length)];
+        flower.style.left = centerX + 'px';
+        flower.style.top = centerY + 'px';
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = 100 + Math.random() * 300;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 60;
+        const rot = (Math.random() * 700) - 350;
+        flower.style.setProperty('--tx', tx + 'px');
+        flower.style.setProperty('--ty', ty + 'px');
+        flower.style.setProperty('--rot', rot + 'deg');
+        flower.style.animationDuration = (Math.random() * 1.8 + 1.8) + 's';
+        flower.style.fontSize = (Math.random() * 2.5 + 1.5) + 'rem';
+        burstContainer.appendChild(flower);
+        setTimeout(() => { if (flower && flower.parentNode) flower.remove(); }, 2500);
+      }
+    }
+
+    // ---------- تعامل در ماشین و نامه ----------
+    const carDoor = document.getElementById('carDoor');
+    const letterInside = document.getElementById('letterInside');
+    const letterCard = document.getElementById('letterCard');
+    const carContainer = document.getElementById('carContainer');
+    let isOpen = false;
+
+    // سه متن خداحافظی
+    const text1 = 'ناهید خانم عزیز، مثل یک سفر جاده‌ای طولانی، بودن با تو پر از خاطره‌های زیبا بود. حالا که به ایستگاه آخر رسیدیم، دلم نمی‌خواهد پیاده شوم، اما چاره‌ای نیست. خدانگهدارت. 🚗🕊️';
+    const text2 = 'خانم پکرزاده بزرگوار، می‌گویند جاده‌ها همیشه ادامه دارند، اما بعضی همسفرها را باید در میانه راه بدرقه کرد. از تو ممنونم برای همه لحظه‌های ناب. حلال کن این حقیر را. 🌹';
+    const text3 = 'ناهید جان، چراغ‌های ماشینم خاموش می‌شود، اما نور حضور تو در دلم تا ابد روشن است. به امید دیدار دوباره در پیچ و خم‌های زندگی. خدانگهدار و شاد باشی. 🍂';
+
+    const typedText1El = document.getElementById('typedText1');
+    const typedText2El = document.getElementById('typedText2');
+    const typedText3El = document.getElementById('typedText3');
+    let typingIntervals = [];
+
+    function typeText(element, text, delay = 35) {
+      element.textContent = '';
+      let charIndex = 0;
+      return new Promise((resolve) => {
+        const interval = setInterval(() => {
+          if (charIndex < text.length) {
+            element.textContent += text.charAt(charIndex);
+            charIndex++;
+          } else {
+            clearInterval(interval);
+            resolve();
+          }
+        }, delay);
+        typingIntervals.push(interval);
+      });
+    }
+
+    async function startTypingAll() {
+      typingIntervals.forEach(interval => clearInterval(interval));
+      typingIntervals = [];
+      await typeText(typedText1El, text1, 35);
+      await new Promise(r => setTimeout(r, 300));
+      await typeText(typedText2El, text2, 35);
+      await new Promise(r => setTimeout(r, 300));
+      await typeText(typedText3El, text3, 35);
+    }
+
+    function clearAllTexts() {
+      typingIntervals.forEach(interval => clearInterval(interval));
+      typingIntervals = [];
+      typedText1El.textContent = '';
+      typedText2El.textContent = '';
+      typedText3El.textContent = '';
+    }
+
+    function openCarDoor(event) {
+      if (isOpen) return;
+      isOpen = true;
+
+      // باز کردن در
+      carDoor.classList.add('open');
+
+      // نامه از ماشین می‌افته بیرون
+      setTimeout(() => {
+        letterInside.classList.add('fall-out');
+      }, 300);
+
+      // انفجار گل
+      const rect = carContainer.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      triggerFlowerBurst(centerX, centerY);
+
+      // نمایش کارت نامه
+      setTimeout(() => {
+        letterCard.classList.add('visible');
+        startTypingAll();
+      }, 900);
+    }
+
+    function closeCarDoor() {
+      if (!isOpen) return;
+      isOpen = false;
+
+      // بستن کارت
+      letterCard.classList.remove('visible');
+      clearAllTexts();
+
+      // برگرداندن نامه
+      letterInside.classList.remove('fall-out');
+
+      // بستن در
+      setTimeout(() => {
+        carDoor.classList.remove('open');
+      }, 400);
+    }
+
+    // کلیک روی ماشین
+    carContainer.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!isOpen) {
+        openCarDoor(e);
+      }
+    });
+
+    // دکمه بازنشانی
+    document.getElementById('resetButton').addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeCarDoor();
+      const rect = carContainer.getBoundingClientRect();
+      triggerFlowerBurst(rect.left + rect.width/2, rect.top + rect.height/2);
+    });
+
+    // کلیک روی کارت نبندش
+    letterCard.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
+    window.addEventListener('load', () => {
+      letterCard.classList.remove('visible');
+      carDoor.classList.remove('open');
+      letterInside.classList.remove('fall-out');
+    });
+  </script>
+</body>
+</html>
